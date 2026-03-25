@@ -46,7 +46,7 @@ LGBM_PARAMS = dict(
     verbose           = -1,
 )
 
-EARLY_STOPPING_ROUNDS = 200
+EARLY_STOPPING_ROUNDS = 300
 SEEDS = [42, 7, 13, 99, 2025, 123, 456]   # ensemble over these random seeds
 
 # ---------------------------------------------------------------------------
