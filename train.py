@@ -41,7 +41,7 @@ LGBM_PARAMS = dict(
     subsample         = 0.8,
     colsample_bytree  = 0.7,
     reg_alpha         = 0.1,
-    reg_lambda        = 2.0,
+    reg_lambda        = 1.5,
     n_jobs            = -1,
     verbose           = -1,
 )
