@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv run train.py*)",
+      "Bash(git checkout*)",
+      "Bash(git commit*)",
+      "Bash(git reset*)",
+      "Bash(git status*)",
+      "Bash(git log*)",
+      "Bash(git diff*)",
+      "Bash(grep*)",
+      "Bash(tail*)",
+      "Bash(kill*)"
+    ],
+    "defaultMode": "acceptEdits"
+  }
+}
