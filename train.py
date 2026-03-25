@@ -43,6 +43,7 @@ LGBM_PARAMS = dict(
     reg_alpha         = 0.1,
     reg_lambda        = 1.5,
     min_split_gain    = 0.1,
+    extra_trees       = True,
     n_jobs            = -1,
     verbose           = -1,
 )
