@@ -14,15 +14,19 @@ from prepare import load_data, evaluate_auc, make_submission
 def add_features(X, feature_names):
     """Add engineered features on top of the base feature matrix."""
     idx = {name: i for i, name in enumerate(feature_names)}
-    tenure  = X[:, idx["tenure"]]
-    monthly = X[:, idx["MonthlyCharges"]]
-    total   = X[:, idx["TotalCharges"]]
+    tenure   = X[:, idx["tenure"]]
+    monthly  = X[:, idx["MonthlyCharges"]]
+    total    = X[:, idx["TotalCharges"]]
+    contract = X[:, idx["Contract"]]   # 0=Month-to-month, 1=One year, 2=Two year
 
     new_feats = np.column_stack([
         total / (tenure + 1),                      # avg monthly spend
         monthly * tenure - total,                  # billing discrepancy
         (tenure <= 6).astype(np.float32),          # new customer flag
         (tenure >= 48).astype(np.float32),         # loyal customer flag
+        contract * tenure,                         # long contract + long tenure = very stable
+        monthly / (contract + 1),                  # cost penalty per contract tier
+        ((contract == 0) & (tenure <= 12)).astype(np.float32),  # high-risk: MTM + new
     ])
     return np.concatenate([X, new_feats], axis=1)
 
