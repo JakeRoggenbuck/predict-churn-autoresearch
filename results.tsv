@@ -1,0 +1,36 @@
+commit	val_auc	status	description
+5623f1d	0.916598	keep	baseline LightGBM
+f2b2861	0.916733	keep	add engineered features: avg spend, billing discrepancy, tenure flags
+d174a59	0.916759	keep	increase num_leaves to 127
+9350ef8	0.916808	keep	lower learning rate to 0.02
+b1a05f8	0.916689	discard	OOF target encoding for categoricals (hurt)
+7d79ac4	0.916233	discard	DART boosting 2000 trees (slower + worse)
+5687d08	0.916633	discard	n_services count + cost-per-service features (no gain)
+517cfa7	0.916900	keep	5-seed ensemble averaging probabilities
+537415c	0.916898	discard	native LightGBM categorical features (no gain)
+caa190d	0.917002	keep	num_leaves=255 + min_child=40 + lambda=2 + colsample=0.7
+fcb1160	0.916981	keep	run2 baseline (LR=0.01 — slightly worse than caa190d)
+df576b4	0.917002	keep	revert LR to 0.02 (reclaimed best score, 6x faster training)
+832d7c7	0.916945	discard	blend LGBM×5 + HistGradientBoosting (blend hurt)
+fe389e3	0.916929	discard	contract×tenure interaction features (no gain)
+a6e0e10	0.917010	keep	7-seed ensemble (marginal gain, 284s training)
+b2ded2b	0.916932	discard	subsample 0.85 (worse)
+3bb774a	0.916937	discard	reg_alpha 0.0 (L1 removal hurt)
+bbda978	0.916298	discard	max_depth=-1 (overfits badly, best_iter ~490)
+76db90b	0.917010	discard	5-fold CV × 7-seed ensemble (tied, 4.6x slower)
+ef14930	0.917010	discard	min_child_samples=20 (tied)
+495e0a4	0.917029	keep	early_stopping_rounds 50 → 100 (new best)
+61e58fd	0.917047	keep	early_stopping_rounds 100 → 200 (new best, 385s)
+231d026	0.917055	keep	early_stopping_rounds 200 → 300 (new best, 433s)
+3addadd	0.917055	discard	early_stopping_rounds 300 → 500 (tied, best_iters identical)
+2bf1069	0.917027	discard	colsample_bytree 0.75 (worse)
+25d8bf1	0.917058	keep	reg_lambda 2.0 → 1.5 (new best, 255s)
+ddc7d6e	0.917011	discard	reg_lambda 1.0 (worse, 1.5 is sweet spot)
+f2ef9ba	0.916903	discard	LGBM 80% + MLP 20% blend (hurt)
+0de8c93	0.917079	keep	10-seed ensemble (new best, 518s)
+9089320	0.917079	discard	num_leaves=400 (tied, max_depth=6 is binding constraint)
+d48a5bd	0.916937	discard	max_depth=7 (overfits, best_iter ~1300 vs ~1900)
+e906de7	0.917080	keep	min_split_gain=0.01 (new best, 599s)
+87d332a	0.917101	keep	min_split_gain=0.05 (new best, 647s)
+863844c	0.917103	keep	min_split_gain=0.1 (new best, 628s)
+c7aac17	0.917021	discard	min_split_gain=0.2 (over-prunes, best_iter ~1460)
