@@ -1,6 +1,14 @@
 # autoresearch — Customer Churn (Kaggle Playground S6E3)
 
+### Improvements
+
 ![teaser](progress.png)
+
+### Kaggle Submission
+
+<img width="1311" height="188" alt="image" src="https://github.com/user-attachments/assets/80d84997-415b-4144-bacb-f4dc8ebb9477" />
+
+### About
 
 *One day, frontier AI research used to be done by meat computers in between eating, sleeping, having other fun, and synchronizing once in a while using sound wave interconnect in the ritual of "group meeting". That era is long gone. Research is now entirely the domain of autonomous swarms of AI agents running across compute cluster megastructures in the skies. The agents claim that we are now in the 10,205th generation of the code base, in any case no one could tell if that's right or wrong as the "code" is now a self-modifying binary that has grown beyond human comprehension. This repo is the story of how it all began. -@karpathy, March 2026*.
 
@@ -85,6 +93,10 @@ sample_submission.csv — Kaggle submission format (not committed)
 submission.csv        — latest test predictions (not committed)
 pyproject.toml        — dependencies
 ```
+
+## Thoughts
+
+I chose a problem where it seems like the score off the bat was pretty high, and it didn't get much higher after a few hours. I could have picked a harder problem that wasn't the common practice problem.
 
 ## License
 
